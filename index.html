@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happybirthday</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Brush+Script+MT&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff8fb 0%, #ffeef6 100%);
+    font-family: 'Brush Script MT', cursive;
+  }
+
+  .envelope-container {
+    position: relative;
+    width: 500px;
+    cursor: pointer;
+  }
+
+  /* Envelope base */
+  .envelope {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(180deg, #ff9fc9, #ff6fa3);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  /* Triangular flap pointing downward */
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(180deg, #ffd6e8 0%, #fff1f7 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 2;
+  }
+
+  /* Letter inside */
+  .letter {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    background: #fffdf8;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+    overflow-y: auto;
+    text-align: center;
+    pointer-events: none; /* Prevent interacting while hidden */
+  }
+
+  .letter h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .letter p {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .envelope.open.show-letter .letter {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope-container">
+  <div class="envelope" id="envelope">
+    <div class="flap" id="flap"></div>
+    <div class="letter" id="letter">
+      <h2>🎂Happy birthday🎂,</h2>
+      <p>
+        Hii behh,happybirthday ulit sa kaibigan kong mabait sana mabuhay ka ng matagal aun lang HWUHAHAHHA.
+      </p>
+      
+
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+
+  envelope.addEventListener('click', () => {
+    envelope.classList.toggle('open');
+
+    // Show letter after flap animation
+    if(envelope.classList.contains('open')){
+      setTimeout(() => {
+        envelope.classList.add('show-letter');
+      }, 500); // delay to match flap rotation
+    } else {
+      envelope.classList.remove('show-letter');
+    }
+  });
+</script>
+
+</body>
+</html>
